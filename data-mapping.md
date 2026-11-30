@@ -156,12 +156,12 @@ roomStructures[0] + "/ " + 값≥1인 항목들 나열
 | `data-index-hero-slides`        | `.main_visual .swiper-container .swiper-wrapper` | `pages.index.sections[0].hero.images[isSelected]` (배경 슬라이드 rebuild) |
 | `data-index-about-eyebrow`      | main_about `.fl h3 > span`                       | `hero.title` (빈 값도 반영)                                               |
 | `data-index-about-title`        | main_about `.fl h3 > i`                          | `essence.title`                                                           |
-| `data-index-about-description`  | main_about `.fl .stxt p`                         | `essence.description` (\n→`<br>`)                                         |
+| `data-index-about-description`  | main_about `.fl .stxt p`                         | `essence.description` (\n→`<br>`). 단어 단위 줄바꿈(`keep-all`)                 |
 | `data-index-about-image`        | main_about `.about-img01` (배경)                 | `essence.images[isSelected][0].url`                                       |
 | `data-index-room-slides`        | `.main_room .room-slide .swiper-wrapper`         | `customFields.roomtypes[]` (rebuild, 링크 `room.html?room_id={id}`)       |
 | `data-index-memory-description` | main_memory `.txt p`                             | `closing.description` (\n→`<br>`)                                         |
 | `data-index-memory-image`       | main_memory `.img` (배경)                        | `closing.images[isSelected][0].url`                                       |
-| `data-index-stay-name-en`       | main_stay `.tits h3`                             | `property.nameEn` (숙소 영문명)                                           |
+| `data-index-stay-name-en`       | main_stay `.tits h3`                             | `property.nameEn` (숙소 영문명). 481px 이상은 1줄 자동 맞춤 — CSS 크기가 상한, 넘치면 `fitStayNameEn` 이 줄임(최소 20px, 그보다 길면 2줄) / 480px 이하는 30px 고정 · 길면 2줄 |
 | `data-index-stay-tagline`       | main_stay `.tits p`                              | `gallery.title`                                                           |
 | `data-index-stay-name`          | main_stay `.fl h4`                               | `property.name`                                                           |
 | `data-index-stay-description`   | main_stay `.fl p`                                | `gallery.description` (\n→`<br>`)                                         |
@@ -334,7 +334,7 @@ hero.images[isSelected] 기준 (rebuild 후 window.initVisualSwiper() 재초기�
 | `data-facility-gallery`     | `.dimg ul`                        | `facilities[current].images[isSelected]` (대표 다음 **고정 2칸**, 없는 칸 placeholder, 2열 그리드) |
 | `data-facility-slides`      | `.vimg .spec-img .swiper-wrapper` | `facilities[]` (이미지 슬라이드, initSpecSwiper 재초기화)                                          |
 | `data-facility-titles`      | `.vimg .spec-tit`                 | `facilities[]` (txt-con: `btxt`=name, `stxt`='Special,')                                           |
-| `data-facility-texts`       | `.vimg .spec-txt .swiper-wrapper` | `facilities[]` (`0N. {name}` + description, `facility.html?id={id}`)                               |
+| `data-facility-texts`       | `.vimg .spec-txt .swiper-wrapper` | `facilities[]` (`0N. {name}`, `facility.html?id={id}`)                                             |
 
 - 하단 슬라이더 3영역(spec-img/tit/txt)은 동일 facilities[] 순서로 생성 후 `window.initSpecSwiper()` 재초기화(spec-txt↔spec-img thumbs 동기).
 - 이미지 없으면 `ImageHelpers` placeholder. `.dimg h4`(Healing Pension 등 영문)는 정적 유지(데이터 영문명 없음). 예약 버튼은 헤더 공통 `data-booking-link`(`property.realtimeBookingId`).
